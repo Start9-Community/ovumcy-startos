@@ -34,3 +34,33 @@ export const accountSelect = (description: string) =>
   }))
 
 export const asStdin = (password: string) => `${password}\n`
+
+// Every operator-CLI refusal from the restore fence opens with this.
+const fenceRefusal = /calendar-feed restore fence/i
+
+// From 2.3.0 on, creating an account advances the restore fence like a revocation does, so `users
+// create` passes the same gate as `users delete` and `reset-password`: it refuses, writing nothing,
+// until Ovumcy has completed one start and both halves of the fence hold the same token. The
+// refusal's own remedy is written for compose — mount a volume, set CALENDAR_FEED_FENCE_PATH —
+// and neither applies here, where the manifest declares the volume and `appEnv` sets the path, so
+// it would send someone looking for a misconfiguration that cannot exist in this package.
+export const createOwner = async (
+  effects: T.Effects,
+  args: string[],
+  password: string,
+) => {
+  try {
+    return await runCli(
+      effects,
+      ['users', 'create', ...args],
+      asStdin(password),
+    )
+  } catch (e) {
+    if (!fenceRefusal.test(String(e))) throw e
+    throw new Error(
+      i18n(
+        'Nothing was created. Start Ovumcy and wait for the Web Interface to come up, then run this again: the first start arms the calendar-feed restore fence, and until it does, there is nothing for account creation to prove itself against.',
+      ),
+    )
+  }
+}

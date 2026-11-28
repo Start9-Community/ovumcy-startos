@@ -3,7 +3,7 @@ import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 import { adminEmail, storeJson } from '../fileModels/store.json'
 import { runCli } from '../utils'
-import { accountExists, asStdin, passwordSpec } from './accounts'
+import { accountExists, asStdin, createOwner, passwordSpec } from './accounts'
 
 export const setAdminPassword = sdk.Action.withoutInput(
   'set-admin-password',
@@ -36,11 +36,7 @@ export const setAdminPassword = sdk.Action.withoutInput(
         asStdin(adminPassword),
       )
     } else {
-      await runCli(
-        effects,
-        ['users', 'create', adminEmail],
-        asStdin(adminPassword),
-      )
+      await createOwner(effects, [adminEmail], adminPassword)
     }
 
     await storeJson.merge(effects, { adminPassword })

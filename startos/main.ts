@@ -14,6 +14,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
         timezone: s.timezone,
         reminderScheduler: s.reminderScheduler,
         reminderHour: s.reminderHour,
+        rememberMeTtlDays: s.rememberMeTtlDays,
         auditLog: s.auditLog,
         blockPrivateWebhooks: s.blockPrivateWebhooks,
       }),

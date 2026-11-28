@@ -1,6 +1,12 @@
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { defaultReminderHour, storeJson } from '../fileModels/store.json'
+import {
+  defaultReminderHour,
+  defaultRememberMeTtlDays,
+  maxRememberMeTtlDays,
+  minRememberMeTtlDays,
+  storeJson,
+} from '../fileModels/store.json'
 
 const { InputSpec, Value } = sdk
 
@@ -24,6 +30,21 @@ const inputSpec = InputSpec.of({
       'With this off, the session cookie loses its Secure flag and can be sent over an unencrypted connection. Anyone able to watch that traffic on your network could take over a signed-in session.',
     ),
     default: true,
+  }),
+  rememberMeTtlDays: Value.number({
+    name: i18n('Remember Me Days'),
+    description: i18n(
+      'How long “Remember me” keeps someone signed in on the device they ticked it on. The sign-in page names this number. The clock does not restart when they use the app, so raise it if someone opens Ovumcy less often than this and keeps being signed out.',
+    ),
+    warning: i18n(
+      'A longer setting leaves a session cookie copied off someone’s device usable for longer. Changing a password, changing two-factor authentication or regenerating a recovery code still signs that account out everywhere at once.',
+    ),
+    required: true,
+    default: defaultRememberMeTtlDays,
+    min: minRememberMeTtlDays,
+    max: maxRememberMeTtlDays,
+    integer: true,
+    units: i18n('days'),
   }),
   reminderScheduler: Value.toggle({
     name: i18n('Reminder Passes'),

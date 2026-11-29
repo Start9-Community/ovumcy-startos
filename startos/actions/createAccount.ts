@@ -1,6 +1,11 @@
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
-import { createOwner, emailPattern, passwordSpec } from './accounts'
+import {
+  accountWriteStatuses,
+  createOwner,
+  emailPattern,
+  passwordSpec,
+} from './accounts'
 
 const { InputSpec, Value } = sdk
 
@@ -43,7 +48,7 @@ export const createAccount = sdk.Action.withInput(
       'Add an account for another person. Their calendar, symptoms and notes are theirs alone — no other account on this server can see them.',
     ),
     warning: null,
-    allowedStatuses: 'any',
+    allowedStatuses: accountWriteStatuses,
     group: i18n('Account'),
     visibility: 'enabled',
   },

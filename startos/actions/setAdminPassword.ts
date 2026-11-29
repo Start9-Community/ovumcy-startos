@@ -3,7 +3,13 @@ import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 import { adminEmail, storeJson } from '../fileModels/store.json'
 import { runCli } from '../utils'
-import { accountExists, asStdin, createOwner, passwordSpec } from './accounts'
+import {
+  accountExists,
+  accountWriteStatuses,
+  asStdin,
+  createOwner,
+  passwordSpec,
+} from './accounts'
 
 export const setAdminPassword = sdk.Action.withoutInput(
   'set-admin-password',
@@ -18,7 +24,7 @@ export const setAdminPassword = sdk.Action.withoutInput(
           'Replaces the stored admin password and signs that account out everywhere.',
         )
       : null,
-    allowedStatuses: 'any',
+    allowedStatuses: accountWriteStatuses,
     group: i18n('Account'),
     visibility: 'enabled',
   }),

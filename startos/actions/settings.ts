@@ -118,6 +118,7 @@ export const settings = sdk.Action.withInput(
       .read((s) => ({
         registrationOpen: s.registrationOpen,
         cookieSecure: s.cookieSecure,
+        rememberMeTtlDays: s.rememberMeTtlDays,
         reminderScheduler: s.reminderScheduler,
         reminderHour: s.reminderHour,
         timezone: s.timezone,

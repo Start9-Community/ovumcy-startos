@@ -4,7 +4,7 @@ const dict = {
   // actions/accounts.ts
   'Must be an email address, for example alex@example.com': 0,
   Account: 1,
-  'Nothing was created. Start Ovumcy and wait for the Web Interface to come up, then run this again: the first start arms the calendar-feed restore fence, and until it does, there is nothing for account creation to prove itself against.': 2,
+  'Nothing was created. Start Ovumcy, wait for the Web Interface to come up, stop it, then run this again: the first start arms the calendar-feed restore fence, and until it does, there is nothing for account creation to prove itself against.': 2,
   // actions/createAccount.ts
   Email: 3,
   'The address this person signs in with. It is an identity, not a mailbox — this server sends no mail — so an address like alex@home.local is fine.': 4,
@@ -83,7 +83,7 @@ const dict = {
   Settings: 71,
   'Registration, sign-in security, daily reminders and logging. Everything each person tracks is set inside the app, not here.': 72,
   // init/watchCredentials.ts
-  'Start Ovumcy, then create the admin account before anyone can sign in. This generates its password and applies it to Ovumcy. Creating an account needs one completed start behind it, so this does nothing useful on a service that has never run.': 73,
+  'Create the admin account before anyone can sign in: start Ovumcy, wait for the Web Interface to come up, stop it, then run this. It generates the password and applies it to Ovumcy. Creating an account needs one completed start behind it, and runs only while the service is stopped.': 73,
   // interfaces.ts
   'Web Interface': 74,
   'The Ovumcy calendar and settings. Everyone with an account on this server signs in here.': 75,

@@ -20,11 +20,12 @@ This server sends no email. If someone forgets their password, use **Reset Accou
 ## Getting set up
 
 1. Start the service and wait for the **Web Interface** health check to pass. Account creation needs that first start behind it. Nobody can get in yet: sign-up is closed and no account exists.
-2. Run **Set Admin Password**. It creates the admin account, generates its password and shows it once — save it somewhere safe.
-3. Open the **Web Interface**, sign in as `admin@ovumcy.local` with that password, and save the recovery code the app offers you.
-4. Run **Create Account** once for each other person who will use it. Give each of them their email, password and recovery code privately, and have them change the password in the app's own Settings afterwards.
+2. Stop the service. The account actions only run while it is stopped.
+3. Run **Set Admin Password**. It creates the admin account, generates its password and shows it once — save it somewhere safe.
+4. Run **Create Account** once for each other person who will use it, now or at any later time the service is stopped. Give each of them their email, password and recovery code privately, and have them change the password in the app's own Settings afterwards.
+5. Start the service again, open the **Web Interface**, sign in as `admin@ovumcy.local` with that password, and save the recovery code the app offers you.
 
-If **Set Admin Password** or **Create Account** says nothing was created and asks you to start Ovumcy first, that is this ordering: start the service, wait for the health check, and run the action again.
+If **Set Admin Password** or **Create Account** says nothing was created and asks you to start Ovumcy first, the first start had not finished: start the service, wait for the health check, stop it, and run the action again.
 
 ### Reaching it securely
 
@@ -54,7 +55,7 @@ Webhook reminders go to a notification server you run — ntfy or Gotify, for ex
 
 ### Managing accounts
 
-These actions are grouped under **Account**.
+These actions are grouped under **Account**, and all four only run while the service is stopped. Ovumcy and these actions both write the record that detects a restored backup, and they cannot coordinate with each other: if they wrote at the same moment, the next start could mistake it for a restore and revoke everyone's password.
 
 - **Create Account** — add someone. Generates their password, and prints their recovery code if you ask it to.
 - **Reset Account Password** — for someone locked out of their account; pick the account from the list. Signs that account out everywhere.
@@ -69,5 +70,5 @@ A StartOS backup captures every account's cycle data and the package settings. R
 After restoring:
 
 1. Start the service and wait for the **Web Interface** health check to pass. Password resets and account creation cannot run until this first start completes.
-2. Run **Set Admin Password** for your admin account and **Reset Account Password** for each other account. Old passwords and recovery codes no longer work. Give each person their replacement password privately; Ovumcy asks them to choose their own when they sign in. Have them save the new recovery code shown when they complete that password change.
+2. Stop the service, then run **Set Admin Password** for your admin account and **Reset Account Password** for each other account, and start it again. Old passwords and recovery codes no longer work. Give each person their replacement password privately; Ovumcy asks them to choose their own when they sign in. Have them save the new recovery code shown when they complete that password change.
 3. Each person re-enters their webhook URL and generates a new calendar subscription link in the app's Settings if they use those features. Their cycle data is still there. If they regenerate a recovery code later, they must generate a new calendar subscription link afterwards too: the old link is revoked.

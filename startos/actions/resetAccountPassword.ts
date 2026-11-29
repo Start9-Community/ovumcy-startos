@@ -2,7 +2,12 @@ import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 import { adminEmail, storeJson } from '../fileModels/store.json'
 import { runCli } from '../utils'
-import { accountSelect, asStdin, passwordSpec } from './accounts'
+import {
+  accountSelect,
+  accountWriteStatuses,
+  asStdin,
+  passwordSpec,
+} from './accounts'
 
 const { InputSpec, Value } = sdk
 
@@ -27,7 +32,7 @@ export const resetAccountPassword = sdk.Action.withInput(
       'Set a new password for one account when its password is forgotten or revoked. Every session for that account is signed out.',
     ),
     warning: null,
-    allowedStatuses: 'any',
+    allowedStatuses: accountWriteStatuses,
     group: i18n('Account'),
     visibility: 'enabled',
   },

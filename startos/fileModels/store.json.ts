@@ -6,6 +6,11 @@ export const adminEmail = 'admin@ovumcy.local'
 
 export const defaultReminderHour = 9
 
+// Upstream's own default, and its range: a value outside 8–365 refuses the boot.
+export const defaultRememberMeTtlDays = 30
+export const minRememberMeTtlDays = 8
+export const maxRememberMeTtlDays = 365
+
 const shape = z.looseObject({
   secretKey: z.string().optional().catch(undefined),
   adminPassword: z.string().optional().catch(undefined),
@@ -14,6 +19,12 @@ const shape = z.looseObject({
   timezone: z.string().catch('UTC'),
   reminderScheduler: z.boolean().catch(true),
   reminderHour: z.number().int().min(0).max(23).catch(defaultReminderHour),
+  rememberMeTtlDays: z
+    .number()
+    .int()
+    .min(minRememberMeTtlDays)
+    .max(maxRememberMeTtlDays)
+    .catch(defaultRememberMeTtlDays),
   auditLog: z.boolean().catch(false),
   blockPrivateWebhooks: z.boolean().catch(false),
 })
@@ -33,6 +44,7 @@ export type AppConfig = {
   timezone: string
   reminderScheduler: boolean
   reminderHour: number
+  rememberMeTtlDays: number
   auditLog: boolean
   blockPrivateWebhooks: boolean
 }

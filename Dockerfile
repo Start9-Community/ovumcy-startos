@@ -1,10 +1,13 @@
-# Upstream's image is FROM scratch, with no /proc for a StartOS subcontainer; take its binary onto alpine.
+# Upstream's image is FROM scratch — no shell, no coreutils, so nothing that can run the chown both
+# volumes need on every start. Take its binary onto alpine, which carries one. (The SDK used to fail
+# such an image outright for having no /proc; that is fixed, and the chown is what still decides this.)
 # Bump the tag and digest together — see UPDATING.md.
-FROM ghcr.io/ovumcy/ovumcy-web:v2.2.1@sha256:2ddb34edc50ba71ca8d05a68f0216501e25b808880ac42bbe6e0b4fedc78251f AS upstream
+FROM ghcr.io/ovumcy/ovumcy-web:v2.3.0@sha256:a85765c34838d3ef17d0c6831e6632f406afa5a429ac8e893b2a90a72af4eb29 AS upstream
 
 # Floating tag on purpose, where the binary above is a digest: this is the trust store the app checks
 # a webhook receiver against, and only a rebuild moves it when a CA is withdrawn.
-FROM alpine:3.22
+# Held at the series upstream's own runtime uses, so the binary meets the libc and trust store it was tested against.
+FROM alpine:3.24
 
 RUN apk add --no-cache ca-certificates tzdata \
     && addgroup -S -g 10001 ovumcy \

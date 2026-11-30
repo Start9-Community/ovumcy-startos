@@ -1,6 +1,10 @@
 import { T } from '@start9labs/start-sdk'
 import { sdk } from './sdk'
-import { AppConfig, storeJson } from './fileModels/store.json'
+import {
+  AppConfig,
+  defaultRememberMeTtlDays,
+  storeJson,
+} from './fileModels/store.json'
 
 export const uiPort = 8080
 
@@ -64,6 +68,12 @@ export const appEnv = (store: AppConfig | null) => ({
   // budget with its own 8 per 15m, which one household's authenticators exhaust between them.
   RATE_LIMIT_TOTP_CHALLENGE_MAX: '40',
   RATE_LIMIT_TOTP_CHALLENGE_WINDOW: '15m',
+
+  // Absolute, not sliding: upstream never extends a remembered sign-in by using the app. A value
+  // outside 8–365 refuses the boot, which is why the store clamps rather than passing it through.
+  REMEMBER_ME_TTL_DAYS: String(
+    store?.rememberMeTtlDays ?? defaultRememberMeTtlDays,
+  ),
 
   REMINDER_SCHEDULER_ENABLED: String(store?.reminderScheduler ?? true),
   REMINDER_SCHEDULER_HOUR: String(store?.reminderHour ?? 9),

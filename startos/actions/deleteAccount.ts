@@ -1,7 +1,7 @@
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
 import { runCli } from '../utils'
-import { accountSelect } from './accounts'
+import { accountSelect, accountWriteStatuses } from './accounts'
 
 const { InputSpec, Value } = sdk
 
@@ -28,7 +28,7 @@ export const deleteAccount = sdk.Action.withInput(
       'Permanently remove one account and all of its health data from this server.',
     ),
     warning: null,
-    allowedStatuses: 'any',
+    allowedStatuses: accountWriteStatuses,
     group: i18n('Account'),
     visibility: 'enabled',
   },

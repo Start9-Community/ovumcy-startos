@@ -19,19 +19,27 @@ This server sends no email. If someone forgets their password, use **Reset Accou
 
 ## Getting set up
 
-1. Run **Set Admin Password**. It creates the admin account, generates its password and shows it once — save it somewhere safe. The service will not start until this is done.
-2. Start the service and open the **Web Interface**.
-3. Sign in as `admin@ovumcy.local` with that password, and save the recovery code the app offers you.
-4. Run **Create Account** once for each other person who will use it. Give each of them their email, password and recovery code privately, and have them change the password in the app's own Settings afterwards.
+1. Start the service and wait for the **Web Interface** health check to pass. Account creation needs that first start behind it. Nobody can get in yet: sign-up is closed and no account exists.
+2. Stop the service. The account actions only run while it is stopped.
+3. Run **Set Admin Password**. It creates the admin account, generates its password and shows it once — save it somewhere safe.
+4. Run **Create Account** once for each other person who will use it, now or at any later time the service is stopped. Give each of them their email, password and recovery code privately, and have them change the password in the app's own Settings afterwards.
+5. Start the service again, open the **Web Interface**, sign in as `admin@ovumcy.local` with that password, and save the recovery code the app offers you.
+
+If **Set Admin Password** or **Create Account** says nothing was created and asks you to start Ovumcy first, the first start had not finished: start the service, wait for the health check, stop it, and run the action again.
 
 ### Reaching it securely
 
-Sign-in needs a secure address, which means one of:
+Sign-in needs an address your browser treats as secure, which means one of:
 
 - the **https** LAN address, after trusting your server's Root CA on the device you are using — the usual choice at home;
+- any other **https** address that reaches the server, including one over a VPN to a remote machine — what matters is the `https`, not where the address comes from;
 - your **.onion** address opened in **Tor Browser**, which treats onion addresses as secure.
 
-Signing in over a plain `http://` LAN address will silently fail: the browser throws the session cookie away. If you genuinely need that, turn off **Require A Secure Connection To Sign In** in **Settings** and read its warning first.
+Signing in over a plain `http://` address will silently fail: the browser throws the session cookie away. If you genuinely need that, turn off **Require A Secure Connection To Sign In** in **Settings** and read its warning first.
+
+### Staying signed in
+
+Ticking **Remember me** at sign-in keeps that device signed in for the number of days set by **Remember Me Days** in **Settings** — 30 by default, and the sign-in page names whatever you set. The clock does not restart when the app is used, so if someone opens Ovumcy less often than that and keeps being signed out, raise it. A longer setting also leaves a session cookie copied off someone's device usable for longer; changing a password, changing two-factor authentication or regenerating a recovery code still signs that account out everywhere at once.
 
 ## Using Ovumcy
 
@@ -47,7 +55,7 @@ Webhook reminders go to a notification server you run — ntfy or Gotify, for ex
 
 ### Managing accounts
 
-These actions are grouped under **Account**.
+These actions are grouped under **Account**, and all four only run while the service is stopped. Ovumcy and these actions both write the record that detects a restored backup, and they cannot coordinate with each other: if they wrote at the same moment, the next start could mistake it for a restore and revoke everyone's password.
 
 - **Create Account** — add someone. Generates their password, and prints their recovery code if you ask it to.
 - **Reset Account Password** — for someone locked out of their account; pick the account from the list. Signs that account out everywhere.
@@ -61,6 +69,6 @@ A StartOS backup captures every account's cycle data and the package settings. R
 
 After restoring:
 
-1. Start the service and wait for the **Web Interface** health check to pass. Password resets cannot run until this first start completes.
-2. Run **Set Admin Password** for your admin account and **Reset Account Password** for each other account. Old passwords and recovery codes no longer work. Give each person their replacement password privately; Ovumcy asks them to choose their own when they sign in. Have them save the new recovery code shown when they complete that password change.
+1. Start the service and wait for the **Web Interface** health check to pass. Password resets and account creation cannot run until this first start completes.
+2. Stop the service, then run **Set Admin Password** for your admin account and **Reset Account Password** for each other account, and start it again. Old passwords and recovery codes no longer work. Give each person their replacement password privately; Ovumcy asks them to choose their own when they sign in. Have them save the new recovery code shown when they complete that password change.
 3. Each person re-enters their webhook URL and generates a new calendar subscription link in the app's Settings if they use those features. Their cycle data is still there. If they regenerate a recovery code later, they must generate a new calendar subscription link afterwards too: the old link is revoked.
